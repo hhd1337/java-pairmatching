@@ -12,6 +12,10 @@ public class InputView {
         return Console.readLine();
     }
 
+    public String inputProcessLevelMissionForCheck() {
+        return Console.readLine();
+    }
+
     public String inputRematchYesNo() {
         return Console.readLine();
     }

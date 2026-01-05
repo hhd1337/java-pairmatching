@@ -8,6 +8,7 @@ import pairmatching.domain.Crew;
 import pairmatching.domain.Level;
 import pairmatching.domain.Menu;
 import pairmatching.domain.PairMatchResult;
+import pairmatching.domain.PairMatchResultCatalog;
 import pairmatching.util.DelimiterParser;
 import pairmatching.view.InputView;
 import pairmatching.view.OutputView;
@@ -44,12 +45,31 @@ public class InputHandler {
                     // validate
                     validatePairMachingKeys(parsedParts);
 
-                    Course course = Course.findCourseByName(parsedParts.get(0));
-                    System.out.println(parsedParts.get(1).trim());
+                    Course course = Course.findCourseByName(parsedParts.get(0).trim());
                     Level level = Level.findByName(parsedParts.get(1).trim());
                     String mission = Level.validateMission(level, parsedParts.get(2).trim());
 
                     return new PairMatchResult(course, level, mission);
+                }
+        );
+    }
+
+    public PairMatchResult inputProcessLevelMissionForCheck(PairMatchResultCatalog pairMatchResultCatalog) {
+        DelimiterParser parser = new DelimiterParser();
+        return inputTemplate.execute(
+                inputView::inputProcessLevelMissionForCheck,
+                value -> {
+                    value = value.trim();
+                    // parse
+                    List<String> parsedParts = parser.parseProcessLevelMission(value);
+                    // validate
+                    validatePairMachingKeys(parsedParts);
+
+                    Course course = Course.findCourseByName(parsedParts.get(0).trim());
+                    Level level = Level.findByName(parsedParts.get(1).trim());
+                    String mission = Level.validateMission(level, parsedParts.get(2).trim());
+
+                    return pairMatchResultCatalog.findPairMatchResult(course, level, mission);
                 }
         );
     }

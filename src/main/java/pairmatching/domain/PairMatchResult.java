@@ -69,6 +69,14 @@ public class PairMatchResult {
         return this.course;
     }
 
+    public Level getLevel() {
+        return this.level;
+    }
+
+    public String getMission() {
+        return this.mission;
+    }
+
     public Pairs getPairs() {
         return this.pairs;
     }

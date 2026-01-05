@@ -18,7 +18,6 @@ public class DelimiterParser {
         return result;
     }
 
-
     private static void validateBlankAndNull(String input) {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("입력이 비어있습니다.");

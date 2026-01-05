@@ -40,11 +40,18 @@ public class PairMatchingController {
             runPairMach(pairMatchResultCatalog, backendCrews, frontEndCrews);
         }
         if (menu == Menu.PAIR_CHECK) {
-            // runPairCheck();
+            runPairCheck(pairMatchResultCatalog);
         }
         if (menu == Menu.PAIR_RESET) {
             // runPairReset();
         }
+    }
+
+    private void runPairCheck(PairMatchResultCatalog pairMatchResultCatalog) {
+        outputView.printProcessLevelMissionHeader();
+        outputView.printProcessLevelMissionInputPrompt();
+        PairMatchResult pairMatchResult = inputHandler.inputProcessLevelMissionForCheck(pairMatchResultCatalog);
+        outputView.printPairMatchingResult(pairMatchResult.getPairs().getPairList());
     }
 
     private void runPairMach(PairMatchResultCatalog pairMatchResultCatalog, List<Crew> backendCrews,
