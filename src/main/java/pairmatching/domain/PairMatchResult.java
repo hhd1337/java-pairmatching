@@ -3,14 +3,14 @@ package pairmatching.domain;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PairMachResult {
+public class PairMatchResult {
     private Course course;
     private Level level;
     private String mission;
 
     private List<Pair> pairs;
 
-    public PairMachResult(Course course, Level level, String mission) {
+    public PairMatchResult(Course course, Level level, String mission) {
         this.course = course;
         this.level = level;
         this.mission = mission;
@@ -20,4 +20,5 @@ public class PairMachResult {
     public void generatePairs() {
         // pairs.add()
     }
+
 }
