@@ -31,7 +31,7 @@ public class PairMatchingController {
 
     private void run(Menu menu) {
         if (menu == Menu.PAIR_MATCH) {
-            // runPairMach();
+            runPairMach();
         }
         if (menu == Menu.PAIR_CHECK) {
             // runPairCheck();
@@ -40,4 +40,11 @@ public class PairMatchingController {
             // runPairReset();
         }
     }
+
+    private void runPairMach() {
+        outputView.printProcessLevelMissionHeader();
+        outputView.printProcessLevelMissionInputPrompt();
+
+    }
+
 }
