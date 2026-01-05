@@ -3,6 +3,7 @@ package pairmatching.controller;
 import java.util.List;
 import pairmatching.domain.Crew;
 import pairmatching.domain.Menu;
+import pairmatching.domain.PairMachResult;
 import pairmatching.io.FileReader;
 import pairmatching.view.OutputView;
 
@@ -45,6 +46,10 @@ public class PairMatchingController {
         outputView.printProcessLevelMissionHeader();
         outputView.printProcessLevelMissionInputPrompt();
 
+        PairMachResult pairMachResult = inputHandler.inputProcessLevelMission();
+        pairMachResult.generatePairs();
+
+    
     }
 
 }

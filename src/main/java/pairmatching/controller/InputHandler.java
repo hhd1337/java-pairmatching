@@ -1,8 +1,13 @@
 package pairmatching.controller;
 
 
+import java.util.List;
 import pairmatching.converter.StringToMenuConverter;
+import pairmatching.domain.Course;
+import pairmatching.domain.Level;
 import pairmatching.domain.Menu;
+import pairmatching.domain.PairMachResult;
+import pairmatching.util.DelimiterParser;
 import pairmatching.view.InputView;
 
 public class InputHandler {
@@ -24,6 +29,33 @@ public class InputHandler {
                     return converter.convert(value);
                 }
         );
+    }
+
+    public PairMachResult inputProcessLevelMission() {
+        DelimiterParser parser = new DelimiterParser();
+        return inputTemplate.execute(
+                inputView::inputProcessLevelMission,
+                value -> {
+                    value = value.trim();
+                    // parse
+                    List<String> parsedParts = parser.parseProcessLevelMission(value);
+                    // validate
+                    validatePairMachingKeys(parsedParts);
+
+                    Course course = Course.findCourseByName(parsedParts.get(0));
+                    Level level = Level.findByName(parsedParts.get(1));
+                    String mission = Level.validateMission(level, parsedParts.get(2));
+
+                    return new PairMachResult(course, level, mission);
+                }
+        );
+    }
+
+    private void validatePairMachingKeys(List<String> parsedParts) {
+        // 예외) 입력 파싱 후 요소 개수가 3개가 아닐 경우
+        if (parsedParts.size() != 3) {
+            throw new IllegalArgumentException("과정, 레벨, 미션 총 3개 요소를 , 로 구분하여 입력해주세요.");
+        }
     }
 
 }
