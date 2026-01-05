@@ -4,6 +4,7 @@ package pairmatching.controller;
 import java.util.List;
 import pairmatching.converter.StringToMenuConverter;
 import pairmatching.domain.Course;
+import pairmatching.domain.Crew;
 import pairmatching.domain.Level;
 import pairmatching.domain.Menu;
 import pairmatching.domain.PairMatchResult;
@@ -51,14 +52,20 @@ public class InputHandler {
         );
     }
 
-    public PairMatchResult inputRematchYesNo(PairMatchResult inputResult) {
+    public PairMatchResult inputRematchYesNo(PairMatchResult inputResult, List<Crew> backendCrews,
+                                             List<Crew> frontEndCrews) {
         return inputTemplate.execute(
                 inputView::inputRematchYesNo,
                 value -> {
                     value = value.trim();
                     validateYesNoInput(value);
                     if (value.equals("네")) {
-                        inputResult.generatePairs();
+                        if (inputResult.getCourse().equals(Course.BACKEND)) {
+                            inputResult.generatePairs(backendCrews);
+                        }
+                        if (inputResult.getCourse().equals(Course.FRONTEND)) {
+                            inputResult.generatePairs(frontEndCrews);
+                        }
                         // TODO : 페어매칭 결과 출력해야 함.
 
                         return inputResult;

@@ -1,6 +1,7 @@
 package pairmatching.controller;
 
 import java.util.List;
+import pairmatching.domain.Course;
 import pairmatching.domain.Crew;
 import pairmatching.domain.Menu;
 import pairmatching.domain.PairMatchResult;
@@ -29,13 +30,14 @@ public class PairMatchingController {
         do {
             outputView.printMenuInputPrompt();
             menu = inputHandler.inputMenu();
-            run(menu, pairMatchResultCatalog);
+            run(menu, pairMatchResultCatalog, backendCrews, frontEndCrews);
         } while (menu != Menu.QUIT);
     }
 
-    private void run(Menu menu, PairMatchResultCatalog pairMatchResultCatalog) {
+    private void run(Menu menu, PairMatchResultCatalog pairMatchResultCatalog, List<Crew> backendCrews,
+                     List<Crew> frontEndCrews) {
         if (menu == Menu.PAIR_MATCH) {
-            runPairMach(pairMatchResultCatalog);
+            runPairMach(pairMatchResultCatalog, backendCrews, frontEndCrews);
         }
         if (menu == Menu.PAIR_CHECK) {
             // runPairCheck();
@@ -45,7 +47,8 @@ public class PairMatchingController {
         }
     }
 
-    private void runPairMach(PairMatchResultCatalog pairMatchResultCatalog) {
+    private void runPairMach(PairMatchResultCatalog pairMatchResultCatalog, List<Crew> backendCrews,
+                             List<Crew> frontEndCrews) {
         outputView.printProcessLevelMissionHeader();
         outputView.printProcessLevelMissionInputPrompt();
 
@@ -56,13 +59,18 @@ public class PairMatchingController {
             // 매칭 정보 있습니다. 다시 매칭하시겠습니까?
             outputView.printPairMatchingExistsPrompt();
             // 네 아니오 입력 받아서 pairMatchResult 다시 받음
-            // 아니오 했으면 그냥 끝인데, 네 했으면 카탈로그 안의 pairMatchResult가 수정되는건가?
-            pairMatchResult = inputHandler.inputRematchYesNo(pairMatchResult);
+            pairMatchResult = inputHandler.inputRematchYesNo(pairMatchResult, backendCrews, frontEndCrews);
         }
 
         // 만약 해당 페어매칭결과가 카탈로그에 없다면
         if (pairMatchResultCatalog.isPairMatchResultExists(pairMatchResult)) {
-            pairMatchResult.generatePairs();
+            Course course = pairMatchResult.getCourse();
+            if (course.equals(Course.BACKEND)) {
+                pairMatchResult.generatePairs(backendCrews);
+            }
+            if (course.equals(Course.FRONTEND)) {
+                pairMatchResult.generatePairs(frontEndCrews);
+            }
             pairMatchResultCatalog.addPairMatchResult(pairMatchResult);
 
             // TODO: 페어매칭 결과 출력 (이미존재시 "네" 입력해서 재매칭 했을때, 이미존재 안할때)

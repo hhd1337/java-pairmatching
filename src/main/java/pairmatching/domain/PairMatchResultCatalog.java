@@ -16,4 +16,12 @@ public class PairMatchResultCatalog {
         }
     }
 
+    // 같은 레벨에서 이미 페어를 맺은 크루가 있는지 전체 검사
+    public void validatePairs(List<Pair> pairs) {
+        pairs.stream().anyMatch(pair -> {
+
+            return false;
+        });
+    }
+
 }
