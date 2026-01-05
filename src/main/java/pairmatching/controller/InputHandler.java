@@ -6,7 +6,7 @@ import pairmatching.converter.StringToMenuConverter;
 import pairmatching.domain.Course;
 import pairmatching.domain.Level;
 import pairmatching.domain.Menu;
-import pairmatching.domain.PairMachResult;
+import pairmatching.domain.PairMatchResult;
 import pairmatching.util.DelimiterParser;
 import pairmatching.view.InputView;
 
@@ -31,7 +31,7 @@ public class InputHandler {
         );
     }
 
-    public PairMachResult inputProcessLevelMission() {
+    public PairMatchResult inputProcessLevelMission() {
         DelimiterParser parser = new DelimiterParser();
         return inputTemplate.execute(
                 inputView::inputProcessLevelMission,
@@ -46,9 +46,33 @@ public class InputHandler {
                     Level level = Level.findByName(parsedParts.get(1));
                     String mission = Level.validateMission(level, parsedParts.get(2));
 
-                    return new PairMachResult(course, level, mission);
+                    return new PairMatchResult(course, level, mission);
                 }
         );
+    }
+
+    public PairMatchResult inputRematchYesNo(PairMatchResult inputResult) {
+        return inputTemplate.execute(
+                inputView::inputRematchYesNo,
+                value -> {
+                    value = value.trim();
+                    validateYesNoInput(value);
+                    if (value.equals("네")) {
+                        inputResult.generatePairs();
+                        // TODO : 페어매칭 결과 출력해야 함.
+
+                        return inputResult;
+                    }
+                    return inputResult;
+                }
+        );
+    }
+
+    private void validateYesNoInput(String value) {
+        if (value.equals("네") || value.equals("아니오")) {
+            return;
+        }
+        throw new IllegalArgumentException("네 혹은 아니오 로만 답해주세요");
     }
 
     private void validatePairMachingKeys(List<String> parsedParts) {

@@ -19,6 +19,13 @@ public class PairMatchResult {
 
     public void generatePairs() {
         // pairs.add()
+
+        // 다 만들고 반드시 PairMatchResultCatalog에 넣어 놓아야 함.
     }
 
+    public boolean equals(PairMatchResult inputResult) {
+        return inputResult.course.equals(this.course) &&
+                inputResult.level.equals(this.level) &&
+                inputResult.mission.equals(this.mission);
+    }
 }
