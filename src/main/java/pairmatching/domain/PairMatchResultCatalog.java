@@ -34,4 +34,8 @@ public class PairMatchResultCatalog {
                 .orElseThrow(() -> new IllegalArgumentException("해당 과정, 레벨, 미션의 페어매칭 결과가 없습니다."));
     }
 
+    public void resetAllPairMatchResult() {
+        pairMatchResultList.clear();
+    }
+
 }

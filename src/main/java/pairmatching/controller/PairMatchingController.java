@@ -43,8 +43,12 @@ public class PairMatchingController {
             runPairCheck(pairMatchResultCatalog);
         }
         if (menu == Menu.PAIR_RESET) {
-            // runPairReset();
+            runPairReset(pairMatchResultCatalog);
         }
+    }
+
+    private void runPairReset(PairMatchResultCatalog pairMatchResultCatalog) {
+        pairMatchResultCatalog.resetAllPairMatchResult();
     }
 
     private void runPairCheck(PairMatchResultCatalog pairMatchResultCatalog) {
@@ -80,7 +84,7 @@ public class PairMatchingController {
             }
             pairMatchResultCatalog.addPairMatchResult(pairMatchResult);
 
-            // TODO: 페어매칭 결과 출력 (이미존재시 "네" 입력해서 재매칭 했을때, 이미존재 안할때)
+            // 페어매칭 결과 출력 (이미존재시 "네" 입력해서 재매칭 했을때, 이미존재 안할때)
             outputView.printPairMatchingResult(pairMatchResult.getPairs().getPairList());
         }
 
