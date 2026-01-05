@@ -14,11 +14,20 @@ public class Pairs {
         pairs.add(pair);
     }
 
-    public boolean isPairMatched(Crew crew1, Crew crew2, Level level) {
-        return pairs.stream()
-                .anyMatch(pair -> {
-                    List<Crew> crews = List.of(pair.crew1, pair.crew2, pair.crew3);
-                    return pair.level.equals(level) && crews.contains(crew1) && crews.contains(crew2);
-                });
+    public void validPairNotMatched(Crew crew1, Crew crew2, Level level) {
+        pairs.forEach(pair -> {
+            List<Crew> crews = List.of(pair.crew1, pair.crew2);
+            if (pair.crew3 != null) {
+                crews = List.of(pair.crew1, pair.crew2, pair.crew3);
+            }
+            if (pair.level.equals(level) && crews.contains(crew1) && crews.contains(crew2)) {
+                throw new IllegalArgumentException(
+                        crew1.getName() + "과 " + crew2.getName() + "는 같은 레벨에서 이미 매칭된 적이 있습니다.");
+            }
+        });
+    }
+
+    public void addPairs(List<Pair> pairList) {
+        pairList.forEach(this::addPair);
     }
 }

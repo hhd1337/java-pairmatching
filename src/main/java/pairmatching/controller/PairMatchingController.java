@@ -63,13 +63,13 @@ public class PairMatchingController {
         }
 
         // 만약 해당 페어매칭결과가 카탈로그에 없다면
-        if (pairMatchResultCatalog.isPairMatchResultExists(pairMatchResult)) {
+        if (!pairMatchResultCatalog.isPairMatchResultExists(pairMatchResult)) {
             Course course = pairMatchResult.getCourse();
             if (course.equals(Course.BACKEND)) {
-                pairMatchResult.generatePairs(backendCrews);
+                pairMatchResult.generatePairsWith3Retry(backendCrews);
             }
             if (course.equals(Course.FRONTEND)) {
-                pairMatchResult.generatePairs(frontEndCrews);
+                pairMatchResult.generatePairsWith3Retry(frontEndCrews);
             }
             pairMatchResultCatalog.addPairMatchResult(pairMatchResult);
 

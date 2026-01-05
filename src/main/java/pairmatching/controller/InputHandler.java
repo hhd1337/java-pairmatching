@@ -61,10 +61,10 @@ public class InputHandler {
                     validateYesNoInput(value);
                     if (value.equals("네")) {
                         if (inputResult.getCourse().equals(Course.BACKEND)) {
-                            inputResult.generatePairs(backendCrews);
+                            inputResult.generatePairsWith3Retry(backendCrews);
                         }
                         if (inputResult.getCourse().equals(Course.FRONTEND)) {
-                            inputResult.generatePairs(frontEndCrews);
+                            inputResult.generatePairsWith3Retry(frontEndCrews);
                         }
                         // TODO : 페어매칭 결과 출력해야 함.
 

@@ -1,6 +1,7 @@
 package pairmatching.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
 import java.util.List;
 
 public class PairMatchResult {
@@ -17,26 +18,42 @@ public class PairMatchResult {
         this.pairs = new Pairs();
     }
 
-    public void generatePairs(List<Crew> crews) {
+    public void generatePairsWith3Retry(List<Crew> crews) {
+        int count = 0;
+        while (count < 3) {
+            try {
+                generatePairs(crews);
+                return;
+            } catch (IllegalArgumentException e) {
+                count++;
+            }
+        }
+        throw new IllegalArgumentException("[ERROR] 페어 매칭에 실패했습니다.");
+    }
+
+    private void generatePairs(List<Crew> crews) {
         List<Crew> shuffledCrew = Randoms.shuffle(crews);
+        List<Pair> tempPairs = new ArrayList<>();
         if (shuffledCrew.size() % 2 == 0) { // 크루원이 짝수이면
             for (int i = 0; i < shuffledCrew.size(); i = i + 2) {
-                pairs.isPairMatched(crews.get(i), crews.get(i + 1), level);
-                pairs.addPair(new Pair(crews.get(i), crews.get(i + 1), level));
+                pairs.validPairNotMatched(shuffledCrew.get(i), shuffledCrew.get(i + 1), level);
+                tempPairs.add(new Pair(shuffledCrew.get(i), shuffledCrew.get(i + 1), level));
             }
+            pairs.addPairs(tempPairs);
         }
         if (shuffledCrew.size() % 2 == 1) { // 크루원이 홀수이면
             int i;
             for (i = 0; i < shuffledCrew.size() - 3; i = i + 2) {
-                pairs.isPairMatched(crews.get(i), crews.get(i + 1), level);
-                pairs.addPair(new Pair(crews.get(i), crews.get(i + 1), level));
+                pairs.validPairNotMatched(shuffledCrew.get(i), shuffledCrew.get(i + 1), level);
+                tempPairs.add(new Pair(shuffledCrew.get(i), shuffledCrew.get(i + 1), level));
             }
             // 마지막 3인 페어로 묶음
-            pairs.isPairMatched(crews.get(i), crews.get(i + 1), level);
-            pairs.isPairMatched(crews.get(i + 1), crews.get(i + 2), level);
-            pairs.isPairMatched(crews.get(i + 2), crews.get(i), level);
+            pairs.validPairNotMatched(shuffledCrew.get(i), shuffledCrew.get(i + 1), level);
+            pairs.validPairNotMatched(shuffledCrew.get(i + 1), shuffledCrew.get(i + 2), level);
+            pairs.validPairNotMatched(shuffledCrew.get(i + 2), shuffledCrew.get(i), level);
 
-            pairs.addPair(new Pair(crews.get(i), crews.get(i + 1), crews.get(i + 2), level));
+            tempPairs.add(new Pair(shuffledCrew.get(i), shuffledCrew.get(i + 1), shuffledCrew.get(i + 2), level));
+            pairs.addPairs(tempPairs);
         }
     }
 
