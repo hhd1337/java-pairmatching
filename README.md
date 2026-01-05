@@ -4,8 +4,8 @@
 
 ### 크루 로드 기능
 
-- [ ]  src/main/resources/backend-crew.csv를 통해 크루 리스트를 초기화한다.
-- [ ]  src/main/resources/frontend-crew.csv를 통해 크루 리스트를 초기화한다.
+- [x]  src/main/resources/backend-crew.csv를 통해 크루 리스트를 초기화한다.
+- [x]  src/main/resources/frontend-crew.csv를 통해 크루 리스트를 초기화한다.
 
 ### 메뉴 출력/분기/반복/종료 기능
 

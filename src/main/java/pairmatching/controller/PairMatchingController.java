@@ -1,6 +1,9 @@
 package pairmatching.controller;
 
+import java.util.List;
+import pairmatching.domain.Crew;
 import pairmatching.domain.Menu;
+import pairmatching.io.FileReader;
 import pairmatching.view.OutputView;
 
 public class PairMatchingController {
@@ -14,6 +17,10 @@ public class PairMatchingController {
     }
 
     public void process() {
+        FileReader fileReader = new FileReader();
+        List<Crew> backendCrews = fileReader.readBackEndCrews();
+        List<Crew> frontEndCrews = fileReader.readFrontEndCrews();
+
         Menu menu;
         do {
             outputView.printMenuInputPrompt();
