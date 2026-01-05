@@ -3,6 +3,7 @@ package pairmatching.view;
 import java.util.List;
 import java.util.Objects;
 import pairmatching.domain.Level;
+import pairmatching.domain.Pair;
 import pairmatching.util.ErrorMessage;
 
 public class OutputView {
@@ -55,5 +56,19 @@ public class OutputView {
         System.out.println("매칭 정보가 있습니다. 다시 매칭하시겠습니까?");
         System.out.println("네 | 아니오");
     }
+
+    public void printPairMatchingResult(List<Pair> pairs) {
+        System.out.println("페어 매칭 결과입니다.");
+        for (Pair pair : pairs) {
+            String crew1Name = pair.getCrew1();
+            String crew2Name = pair.getCrew2();
+            System.out.print(crew1Name + " : " + crew2Name);
+            if (pair.getCrew3() != null) {
+                System.out.print(" : " + pair.getCrew3());
+            }
+            System.out.println();
+        }
+    }
+
 
 }

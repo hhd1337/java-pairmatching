@@ -10,6 +10,7 @@ import pairmatching.domain.Menu;
 import pairmatching.domain.PairMatchResult;
 import pairmatching.util.DelimiterParser;
 import pairmatching.view.InputView;
+import pairmatching.view.OutputView;
 
 public class InputHandler {
 
@@ -44,8 +45,9 @@ public class InputHandler {
                     validatePairMachingKeys(parsedParts);
 
                     Course course = Course.findCourseByName(parsedParts.get(0));
-                    Level level = Level.findByName(parsedParts.get(1));
-                    String mission = Level.validateMission(level, parsedParts.get(2));
+                    System.out.println(parsedParts.get(1).trim());
+                    Level level = Level.findByName(parsedParts.get(1).trim());
+                    String mission = Level.validateMission(level, parsedParts.get(2).trim());
 
                     return new PairMatchResult(course, level, mission);
                 }
@@ -67,6 +69,8 @@ public class InputHandler {
                             inputResult.generatePairsWith3Retry(frontEndCrews);
                         }
                         // TODO : 페어매칭 결과 출력해야 함.
+                        OutputView outputView = new OutputView();
+                        outputView.printPairMatchingResult(inputResult.getPairs().getPairList());
 
                         return inputResult;
                     }

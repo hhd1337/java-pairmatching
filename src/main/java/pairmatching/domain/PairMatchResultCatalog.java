@@ -1,11 +1,19 @@
 package pairmatching.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class PairMatchResultCatalog {
     private List<PairMatchResult> pairMatchResultList;
 
+    public PairMatchResultCatalog() {
+        this.pairMatchResultList = new ArrayList<>();
+    }
+
     public boolean isPairMatchResultExists(PairMatchResult inputResult) {
+        if (pairMatchResultList == null) {
+            return false;
+        }
         return pairMatchResultList.stream()
                 .anyMatch(pairMatchResult -> pairMatchResult.equals(inputResult));
     }
@@ -14,14 +22,6 @@ public class PairMatchResultCatalog {
         if (!isPairMatchResultExists(result)) {
             pairMatchResultList.add(result);
         }
-    }
-
-    // 같은 레벨에서 이미 페어를 맺은 크루가 있는지 전체 검사
-    public void validatePairs(List<Pair> pairs) {
-        pairs.stream().anyMatch(pair -> {
-
-            return false;
-        });
     }
 
 }

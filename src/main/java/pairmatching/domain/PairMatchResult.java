@@ -3,6 +3,7 @@ package pairmatching.domain;
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class PairMatchResult {
     private Course course;
@@ -32,7 +33,8 @@ public class PairMatchResult {
     }
 
     private void generatePairs(List<Crew> crews) {
-        List<Crew> shuffledCrew = Randoms.shuffle(crews);
+        List<String> crewNames = crews.stream().map(Crew::getName).collect(Collectors.toList());
+        List<String> shuffledCrew = Randoms.shuffle(crewNames);
         List<Pair> tempPairs = new ArrayList<>();
         if (shuffledCrew.size() % 2 == 0) { // 크루원이 짝수이면
             for (int i = 0; i < shuffledCrew.size(); i = i + 2) {

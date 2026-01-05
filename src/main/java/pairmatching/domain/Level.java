@@ -35,7 +35,7 @@ public enum Level {
     }
 
     public static String validateMission(Level level, String mission) {
-        if (level.missionList.contains(mission)) {
+        if (!level.missionList.contains(mission)) {
             throw new IllegalArgumentException("해당 레벨에 존재하지 않는 미션입니다.");
         }
         return mission;
