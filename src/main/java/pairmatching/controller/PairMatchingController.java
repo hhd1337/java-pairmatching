@@ -65,15 +65,11 @@ public class PairMatchingController {
 
         PairMatchResult pairMatchResult = inputHandler.inputProcessLevelMission();
 
-        // 만약 이미 페어매칭결과가 존재하면
         if (pairMatchResultCatalog.isPairMatchResultExists(pairMatchResult)) {
-            // 매칭 정보 있습니다. 다시 매칭하시겠습니까?
             outputView.printPairMatchingExistsPrompt();
-            // 네 아니오 입력 받아서 pairMatchResult 다시 받음
             pairMatchResult = inputHandler.inputRematchYesNo(pairMatchResult, backendCrews, frontEndCrews);
         }
 
-        // 만약 해당 페어매칭결과가 카탈로그에 없다면
         if (!pairMatchResultCatalog.isPairMatchResultExists(pairMatchResult)) {
             Course course = pairMatchResult.getCourse();
             if (course.equals(Course.BACKEND)) {
@@ -84,7 +80,6 @@ public class PairMatchingController {
             }
             pairMatchResultCatalog.addPairMatchResult(pairMatchResult);
 
-            // 페어매칭 결과 출력 (이미존재시 "네" 입력해서 재매칭 했을때, 이미존재 안할때)
             outputView.printPairMatchingResult(pairMatchResult.getPairs().getPairList());
         }
 

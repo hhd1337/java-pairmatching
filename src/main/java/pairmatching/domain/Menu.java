@@ -8,7 +8,6 @@ public enum Menu {
     PAIR_RESET("페어 초기화", "3"),
     QUIT("종료", "Q");
 
-
     private final String name;
     private final String symbol;
 
@@ -22,10 +21,6 @@ public enum Menu {
                 .filter(menu -> menu.symbol.equals(symbol))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("잘못된 형식을 입력하였습니다."));
-    }
-
-    public String getSymbol() {
-        return this.symbol;
     }
 }
 
